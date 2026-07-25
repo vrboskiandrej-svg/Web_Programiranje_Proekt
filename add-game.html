@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Додај Игра - GameTracker</title>
+    <title>Пребарај Игри - GameTracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-dark text-light d-flex flex-column min-vh-100">
 
-    <!-- Навигација (Navbar) -->
+    <!-- Навигација -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary">
         <div class="container">
             <a class="navbar-brand fw-bold text-info" href="index.html">GameTracker</a>
@@ -21,71 +21,31 @@
                         <a class="nav-link" href="index.html">Каталог и Попусти</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="add-game.html">+ Додај Игра</a>
+                        <a class="nav-link active" href="add-game.html">+ Најди Игра</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Содржина -->
+    <!-- Главна содржина: Пребарувач -->
     <div class="container my-5 flex-grow-1">
-        <div class="row justify-content-center">
-            <div class="col-md-8 col-lg-6">
-                <div class="card bg-secondary bg-opacity-10 border-secondary text-light shadow-lg p-4">
-                    <h3 class="text-info fw-bold mb-4">+ Додај нова игра во колекцијата</h3>
-                    
-                    <form id="addGameForm">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="gameTitle" class="form-label">Наслов на играта</label>
-                                <input type="text" class="form-control bg-dark text-light border-secondary" id="gameTitle" placeholder="напр. Counter-Strike 2" required>
-                            </div>
+        <div class="text-center mb-5">
+            <h2 class="text-info fw-bold">🔍 Најди игри и попусти</h2>
+            <p class="text-secondary">Пребарај во реално време преку CheapShark API</p>
+        </div>
 
-                            <div class="col-md-6">
-                                <label for="gameGenre" class="form-label">Жанр</label>
-                                <select class="form-select bg-dark text-light border-secondary" id="gameGenre">
-                                    <option value="FPS / Shooter">FPS / Shooter</option>
-                                    <option value="RPG">RPG</option>
-                                    <option value="Action / Adventure">Action / Adventure</option>
-                                    <option value="Strategy">Strategy</option>
-                                    <option value="Sports / Racing">Sports / Racing</option>
-                                </select>
-                            </div>
-
-                            <div class="col-12">
-                                <label for="gameImage" class="form-label">Слика (URL линк)</label>
-                                <input type="text" class="form-control bg-dark text-light border-secondary" id="gameImage" placeholder="https://example.com/image.jpg">
-                            </div>
-
-                            <div class="col-md-4">
-                                <label for="regularPrice" class="form-label">Редовна цена (€)</label>
-                                <input type="number" step="0.01" class="form-control bg-dark text-light border-secondary" id="regularPrice" value="0.00" required>
-                            </div>
-
-                            <div class="col-md-4">
-                                <label for="salePrice" class="form-label">Цена со попуст (€)</label>
-                                <input type="number" step="0.01" class="form-control bg-dark text-light border-secondary" id="salePrice" value="0.00" required>
-                            </div>
-
-                            <div class="col-md-4">
-                                <label for="status" class="form-label">Статус во Backlog</label>
-                                <select class="form-select bg-dark text-light border-secondary" id="status">
-                                    <option value="playing">Се игра во моментот</option>
-                                    <option value="wishlist">Листа на желби</option>
-                                    <option value="completed">Завршена</option>
-                                </select>
-                            </div>
-
-                            <div class="col-12 d-flex justify-content-end gap-2 mt-4">
-                                <a href="index.html" class="btn btn-outline-secondary">Откажи</a>
-                                <button type="submit" class="btn btn-info fw-bold">Зачувај игра</button>
-                            </div>
-                        </div>
-                    </form>
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <div class="input-group input-group-lg shadow">
+                    <input type="text" id="searchApiInput" class="form-control bg-dark text-light border-info" placeholder="Внеси име на игра (на пр. Witcher, GTA, Batman...)">
+                    <button class="btn btn-info fw-bold" id="searchApiBtn">Пребарај</button>
                 </div>
             </div>
         </div>
+
+        <!-- ТУКА ќе се појават резултатите од пребарувањето (преку app.js) -->
+        <div id="api-results-list" class="row g-4"></div>
     </div>
 
     <!-- Футер -->
@@ -95,7 +55,6 @@
         </div>
     </footer>
 
-    <!-- Скрипти -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="app.js"></script>
 </body>
