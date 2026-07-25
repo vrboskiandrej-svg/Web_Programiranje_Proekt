@@ -8,10 +8,10 @@
 </head>
 <body class="bg-dark text-light d-flex flex-column min-vh-100">
 
-    <!-- Навигација -->
+    <!-- Навигација (Navbar) -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary">
         <div class="container">
-            <a class="navbar-brand fw-bold text-info" href="index.html">🎮 GameTracker</a>
+            <a class="navbar-brand fw-bold text-info" href="index.html">GameTracker</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -24,71 +24,62 @@
                         <a class="nav-link active" href="add-game.html">+ Додај Игра</a>
                     </li>
                 </ul>
-                <div class="d-flex">
-                    <a href="login.html" class="btn btn-outline-light me-2">Најава</a>
-                    <a href="register.html" class="btn btn-info">Регистрација</a>
-                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Форма за додавање -->
-    <div class="container my-5">
+    <!-- Содржина -->
+    <div class="container my-5 flex-grow-1">
         <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card bg-secondary bg-opacity-25 border-secondary p-4 shadow-lg">
-                    <h3 class="mb-4 text-info fw-bold">➕ Додај нова игра во колекцијата</h3>
+            <div class="col-md-8 col-lg-6">
+                <div class="card bg-secondary bg-opacity-10 border-secondary text-light shadow-lg p-4">
+                    <h3 class="text-info fw-bold mb-4">+ Додај нова игра во колекцијата</h3>
                     
-                    <form>
+                    <form id="addGameForm">
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label for="gameTitle" class="form-label">Наслов на играта</label>
-                                <input type="text" class="form-control bg-dark text-light border-secondary" id="gameTitle" placeholder="на пр. The Witcher 3" required>
+                                <input type="text" class="form-control bg-dark text-light border-secondary" id="gameTitle" placeholder="напр. Counter-Strike 2" required>
                             </div>
 
                             <div class="col-md-6">
                                 <label for="gameGenre" class="form-label">Жанр</label>
                                 <select class="form-select bg-dark text-light border-secondary" id="gameGenre">
-                                    <option value="rpg">RPG</option>
-                                    <option value="action">Action / Adventure</option>
-                                    <option value="fps">FPS / Shooter</option>
-                                    <option value="strategy">Strategy</option>
-                                    <option value="sports">Sports / Racing</option>
+                                    <option value="FPS / Shooter">FPS / Shooter</option>
+                                    <option value="RPG">RPG</option>
+                                    <option value="Action / Adventure">Action / Adventure</option>
+                                    <option value="Strategy">Strategy</option>
+                                    <option value="Sports / Racing">Sports / Racing</option>
                                 </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="gameImage" class="form-label">Слика (URL линк)</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary" id="gameImage" placeholder="https://example.com/image.jpg">
                             </div>
 
                             <div class="col-md-4">
                                 <label for="regularPrice" class="form-label">Редовна цена (€)</label>
-                                <input type="number" step="0.01" class="form-control bg-dark text-light border-secondary" id="regularPrice" placeholder="59.99">
+                                <input type="number" step="0.01" class="form-control bg-dark text-light border-secondary" id="regularPrice" value="0.00" required>
                             </div>
 
                             <div class="col-md-4">
                                 <label for="salePrice" class="form-label">Цена со попуст (€)</label>
-                                <input type="number" step="0.01" class="form-control bg-dark text-light border-secondary" id="salePrice" placeholder="19.99">
+                                <input type="number" step="0.01" class="form-control bg-dark text-light border-secondary" id="salePrice" value="0.00" required>
                             </div>
 
                             <div class="col-md-4">
                                 <label for="status" class="form-label">Статус во Backlog</label>
                                 <select class="form-select bg-dark text-light border-secondary" id="status">
-                                    <option value="wishlist">Во листа на желби</option>
                                     <option value="playing">Се игра во моментот</option>
+                                    <option value="wishlist">Листа на желби</option>
                                     <option value="completed">Завршена</option>
                                 </select>
                             </div>
 
-                            <div class="col-12">
-                                <label for="imageUrl" class="form-label">URL од слика (корица)</label>
-                                <input type="url" class="form-control bg-dark text-light border-secondary" id="imageUrl" placeholder="https://example.com/slika.jpg">
-                            </div>
-
-                            <div class="col-12">
-                                <label for="description" class="form-label">Кратков опис на играта</label>
-                                <textarea class="form-control bg-dark text-light border-secondary" id="description" rows="3" placeholder="Внесете детален опис за содржината на играта..."></textarea>
-                            </div>
-
-                            <div class="col-12 mt-4 d-flex justify-content-end gap-2">
+                            <div class="col-12 d-flex justify-content-end gap-2 mt-4">
                                 <a href="index.html" class="btn btn-outline-secondary">Откажи</a>
-                                <a href="index.html" class="btn btn-info fw-bold">Зачувај игра</a>
+                                <button type="submit" class="btn btn-info fw-bold">Зачувај игра</button>
                             </div>
                         </div>
                     </form>
@@ -97,7 +88,15 @@
         </div>
     </div>
 
+    <!-- Футер -->
+    <footer class="bg-dark text-secondary text-center py-4 border-top border-secondary mt-auto">
+        <div class="container">
+            <p class="mb-0 small">© 2026 GameTracker — Веб Програмирање Проект</p>
+        </div>
+    </footer>
+
+    <!-- Скрипти -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

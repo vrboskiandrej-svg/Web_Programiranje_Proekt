@@ -11,11 +11,34 @@ app.use(express.json());
 // Сервирање на сите статички HTML/CSS/JS фајлови
 app.use(express.static(path.join(__dirname)));
 
-// Привремена базична база на податоци (In-memory storage)
 let games = [
-    { id: 1, title: 'Cyberpunk 2077', genre: 'RPG', regularPrice: 59.99, salePrice: 29.99, status: 'playing' },
-    { id: 2, title: 'Elden Ring', genre: 'Action RPG', regularPrice: 59.99, salePrice: 39.99, status: 'wishlist' },
-    { id: 3, title: 'Red Dead Redemption 2', genre: 'Action / Adventure', regularPrice: 59.99, salePrice: 19.79, status: 'completed' }
+    {
+        id: 1,
+        title: "Cyberpunk 2077",
+        genre: "RPG / Sci-Fi",
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=600",
+        regularPrice: "59.99",
+        salePrice: "29.99",
+        status: "playing"
+    },
+    {
+        id: 2,
+        title: "Elden Ring",
+        genre: "Action / RPG",
+        image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=600",
+        regularPrice: "59.99",
+        salePrice: "41.99",
+        status: "wishlist"
+    },
+    {
+        id: 3,
+        title: "Red Dead Redemption 2",
+        genre: "Adventure / Open World",
+        image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=600",
+        regularPrice: "59.99",
+        salePrice: "19.79",
+        status: "completed"
+    }
 ];
 
 // --- REST API RESTFUL ROUTES ---
