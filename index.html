@@ -3,72 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GameDeal & Backlog Tracker</title>
-    <!-- Вметнување на Bootstrap CSS за готов модерен дизајн -->
+    <title>GameTracker - Најди ги најдобрите попусти</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-dark text-light">
+    
+    <style>
+        /* Специјален Cyan-to-Purple Градиент за Текст */
+        .gradient-text {
+            background: linear-gradient(135deg, #0dcaf0 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    <!-- Навигација (Navbar) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary">
+        /* Градиент за главните копчиња */
+        .btn-gradient {
+            background: linear-gradient(135deg, #0dcaf0 0%, #a855f7 100%);
+            color: #fff;
+            border: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-gradient:hover {
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 202, 240, 0.4);
+        }
+
+        /* Модерна минималистичка картичка со Glassmorphism */
+        .custom-card {
+            background: rgba(30, 35, 45, 0.6) !important;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 12px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        /* Ефект на лебдење (Hover) */
+        .custom-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(13, 202, 240, 0.5) !important;
+            box-shadow: 0 10px 25px rgba(13, 202, 240, 0.15) !important;
+        }
+
+        .search-input {
+            background-color: rgba(20, 24, 33, 0.8) !important;
+            border: 1px solid rgba(13, 202, 240, 0.3);
+            color: #fff !important;
+        }
+        .search-input:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-dark text-light d-flex flex-column min-vh-100">
+
+    <!-- Навигација -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary py-3">
         <div class="container">
-            <a class="navbar-brand fw-bold text-info" href="index.html">GameTracker</a>
+            <a class="navbar-brand fw-bold fs-4 gradient-text" href="index.html">🎮 GameTracker</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" href="index.html">Каталог и Попусти</a>
+                        <a class="nav-link active fw-bold" href="index.html">🔍 Најди Попусти</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="add-game.html">+ Додај Игра</a>
+                        <a class="nav-link text-secondary" href="library.html">📚 Моја Колекција</a>
                     </li>
                 </ul>
-                <div class="d-flex">
-                    <a href="login.html" class="btn btn-outline-light me-2">Најава</a>
-                    <a href="register.html" class="btn btn-info">Регистрација</a>
-                </div>
             </div>
         </div>
     </nav>
-        <div class="container my-5 flex-grow-1">
+
+    <!-- Главна содржина -->
+    <div class="container my-5 flex-grow-1">
         <div class="text-center mb-5">
-            <h1 class="display-4 fw-bold">Следи ги игрите. Најди ги најдобрите попусти.</h1>
-            <p class="lead text-secondary">Твојот личен Backlog асистент и тракер за цени.</p>
+            <h1 class="display-4 fw-bold gradient-text mb-3">Следи ги игрите. Најди ги најдобрите попусти.</h1>
+            <p class="text-secondary lead">Пребарај во реално време и спореди цени од сите водечки продавници.</p>
         </div>
 
-    <!-- ТУКА app.js АВТОМАТСКИ ЌЕ ГИ ЦРТА СИТЕ ИГРИ -->
-        <div id="games-list" class="row g-4"></div>
+        <!-- Пребарувач -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <div class="input-group input-group-lg shadow-lg">
+                    <input type="text" id="searchApiInput" class="form-control search-input rounded-start-3" placeholder="Внеси име на игра (на пр. GTA, Witcher, Mafia...)">
+                    <button class="btn btn-gradient px-4 fw-bold rounded-end-3" id="searchApiBtn">Пребарај</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Наслов за актуелни зделки -->
+        <h4 id="results-title" class="text-light fw-bold mb-4 border-bottom border-secondary pb-2">🔥 Актуелни топ попусти во моментот</h4>
+
+        <!-- Резултати -->
+        <div id="api-results-list" class="row g-4"></div>
     </div>
 
-<!-- Футер на дното -->
+    <!-- Футер -->
     <footer class="bg-dark text-secondary text-center py-4 border-top border-secondary mt-auto">
         <div class="container">
             <p class="mb-0 small">© 2026 GameTracker — Веб Програмирање Проект</p>
         </div>
     </footer>
 
-<!-- Скрипти -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
-    <!-- Главна содржина -->
-    <div class="container my-5">
-        <div class="text-center mb-5">
-            <h1 class="display-4 fw-bold">Следи ги игрите. Најди ги најдобрите попусти.</h1>
-            <p class="lead text-secondary">Твојот личен Backlog асистент и тракер за цени.</p>
-        </div>
-
-        <!-- Пример листа на игри (Статички податоци за Дел 1) -->
-        <h3 class="mb-4 border-bottom pb-2">Актуелни попусти</h3>
-        
-        
-    <div id="games-list" class="row g-4"></div>
-
-    <!-- Вметнување на Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Пребарај Игри - GameTracker</title>
+    <title>Моја Колекција - GameTracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-dark text-light d-flex flex-column min-vh-100">
@@ -11,41 +11,35 @@
     <!-- Навигација -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary">
         <div class="container">
-            <a class="navbar-brand fw-bold text-info" href="index.html">GameTracker</a>
+            <a class="navbar-brand fw-bold text-info fs-4" href="index.html">🎮 GameTracker</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html">Каталог и Попусти</a>
+                        <a class="nav-link" href="index.html">🔍 Најди Попусти</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="add-game.html">+ Најди Игра</a>
+                        <a class="nav-link active fw-bold" href="library.html">📚 Моја Колекција</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Главна содржина: Пребарувач -->
+    <!-- Содржина: Моја Колекција -->
     <div class="container my-5 flex-grow-1">
-        <div class="text-center mb-5">
-            <h2 class="text-info fw-bold">🔍 Најди игри и попусти</h2>
-            <p class="text-secondary">Пребарај во реално време преку CheapShark API</p>
-        </div>
-
-        <div class="row justify-content-center mb-5">
-            <div class="col-md-8">
-                <div class="input-group input-group-lg shadow">
-                    <input type="text" id="searchApiInput" class="form-control bg-dark text-light border-info" placeholder="Внеси име на игра (на пр. Witcher, GTA, Batman...)">
-                    <button class="btn btn-info fw-bold" id="searchApiBtn">Пребарај</button>
-                </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="text-info fw-bold mb-1">📚 Моја Колекција & Backlog</h2>
+                <p class="text-secondary mb-0">Игри што ги зачува за купување или играње</p>
             </div>
+            <a href="index.html" class="btn btn-outline-info">+ Најди уште игри</a>
         </div>
 
-        <!-- ТУКА ќе се појават резултатите од пребарувањето (преку app.js) -->
-        <div id="api-results-list" class="row g-4"></div>
+        <!-- Овде ќе се прикажат зачуваните игри -->
+        <div id="games-list" class="row g-4"></div>
     </div>
 
     <!-- Футер -->
