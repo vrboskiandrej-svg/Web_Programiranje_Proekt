@@ -5,52 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GameTracker - Најди ги најдобрите попусти</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
     <style>
-        /* Специјален Cyan-to-Purple Градиент за Текст */
         .gradient-text {
             background: linear-gradient(135deg, #0dcaf0 0%, #a855f7 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
-        /* Градиент за главните копчиња */
         .btn-gradient {
             background: linear-gradient(135deg, #0dcaf0 0%, #a855f7 100%);
             color: #fff;
             border: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .btn-gradient:hover {
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(13, 202, 240, 0.4);
-        }
-
-        /* Модерна минималистичка картичка со Glassmorphism */
         .custom-card {
-            background: rgba(30, 35, 45, 0.6) !important;
+            background: rgba(30, 35, 45, 0.7) !important;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.08) !important;
-            border-radius: 12px;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        /* Ефект на лебдење (Hover) */
-        .custom-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(13, 202, 240, 0.5) !important;
-            box-shadow: 0 10px 25px rgba(13, 202, 240, 0.15) !important;
-        }
-
-        .search-input {
-            background-color: rgba(20, 24, 33, 0.8) !important;
-            border: 1px solid rgba(13, 202, 240, 0.3);
-            color: #fff !important;
-        }
-        .search-input:focus {
-            border-color: #a855f7;
-            box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 16px;
         }
     </style>
 </head>
@@ -66,48 +37,52 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link active fw-bold" href="index.html">🔍 Најди Попусти</a>
+                        <a class="nav-link fw-bold" href="index.html" data-i18n="nav_search">🔍 Најди Попусти</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-secondary" href="library.html">📚 Моја Колекција</a>
+                        <a class="nav-link text-secondary" href="library.html" data-i18n="nav_library">📚 Моја Колекција</a>
                     </li>
                 </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <!-- Избор на Јазик -->
+                    <div class="btn-group me-2" role="group">
+                        <button type="button" class="btn btn-outline-secondary btn-sm text-light" onclick="changeLanguage('mk')">🇲🇰 MK</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm text-light" onclick="changeLanguage('en')">🇬🇧 EN</button>
+                    </div>
+                    <!-- Корисник -->
+                    <div id="authNavButtons" class="d-flex gap-2">
+                        <a href="login.html" class="btn btn-outline-info btn-sm" data-i18n="nav_login">Најави се</a>
+                        <a href="register.html" class="btn btn-gradient btn-sm fw-bold" data-i18n="nav_register">Регистрација</a>
+                    </div>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Главна содржина -->
-    <div class="container my-5 flex-grow-1">
-        <div class="text-center mb-5">
-            <h1 class="display-4 fw-bold gradient-text mb-3">Следи ги игрите. Најди ги најдобрите попусти.</h1>
-            <p class="text-secondary lead">Пребарај во реално време и спореди цени од сите водечки продавници.</p>
-        </div>
+    <!-- Hero Section -->
+    <div class="container py-5 text-center">
+        <h1 class="display-4 fw-bold mb-3 gradient-text" data-i18n="hero_title">Најди ги најдобрите попусти за твоите омилени игри!</h1>
+        <p class="lead text-secondary mb-4 mx-auto" style="max-width: 600px;" data-i18n="hero_subtitle">
+            Пребарувај и споредувај цени од десетици дигитални продавници во реално време.
+        </p>
 
-        <!-- Пребарувач -->
+        <!-- Search Box -->
         <div class="row justify-content-center mb-5">
-            <div class="col-md-8">
+            <div class="col-md-8 col-lg-6">
                 <div class="input-group input-group-lg shadow-lg">
-                    <input type="text" id="searchApiInput" class="form-control search-input rounded-start-3" placeholder="Внеси име на игра (на пр. GTA, Witcher, Mafia...)">
-                    <button class="btn btn-gradient px-4 fw-bold rounded-end-3" id="searchApiBtn">Пребарај</button>
+                    <input type="text" id="searchApiInput" class="form-control bg-dark text-light border-secondary" data-i18n-placeholder="search_placeholder" placeholder="Пребарај игра (на пр. Witcher, GTA)...">
+                    <button class="btn btn-gradient fw-bold px-4" id="searchApiBtn" data-i18n="search_btn">Пребарај</button>
                 </div>
             </div>
         </div>
 
-        <!-- Наслов за актуелни зделки -->
-        <h4 id="results-title" class="text-light fw-bold mb-4 border-bottom border-secondary pb-2">🔥 Актуелни топ попусти во моментот</h4>
-
-        <!-- Резултати -->
-        <div id="api-results-list" class="row g-4"></div>
+        <!-- Top Deals Section -->
+        <h3 class="text-start gradient-text fw-bold mb-4" id="results-title" data-i18n="top_deals">🔥 Актуелни топ попусти</h3>
+        <div class="row" id="api-results-list"></div>
     </div>
 
-    <!-- Футер -->
-    <footer class="bg-dark text-secondary text-center py-4 border-top border-secondary mt-auto">
-        <div class="container">
-            <p class="mb-0 small">© 2026 GameTracker — Веб Програмирање Проект</p>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
 </body>
 </html>
